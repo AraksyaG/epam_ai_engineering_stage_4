@@ -1,0 +1,42 @@
+# Secrets - never commit these
+.env
+*.key
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.Python
+
+# Local databases / vector store artifacts
+*.db
+milvus_lite.db
+milvus_demo.db
+data/dynamic/parking.db
+.milvus/
+
+# Confirmed reservations output + test artifacts
+data/confirmed_reservations.txt
+data/_test_confirmed.txt
+data/_test_recorder.txt
+data/_test_load.txt
+data/_loadtest_output.txt
+
+# Test / coverage
+.pytest_cache/
+.coverage
+htmlcov/
+.ruff_cache/
+
+# Evaluation outputs (regenerated on each run)
+evaluation/results/
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Poetry lock (resolve fresh in CI to avoid staleness)
+poetry.lock

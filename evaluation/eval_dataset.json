@@ -1,0 +1,17 @@
+{
+  "description": "Gold retrieval dataset for the SmartPark RAG system. Each item maps a user question to the knowledge-base source file(s) that should be retrieved to answer it. Used to compute Recall@K, Precision@K and MRR.",
+  "questions": [
+    {"id": 1, "question": "Where is the SmartPark garage located?", "gold_sources": ["location.md"]},
+    {"id": 2, "question": "How do I get to the garage by metro or public transport?", "gold_sources": ["location.md"]},
+    {"id": 3, "question": "Do you have electric vehicle charging stations?", "gold_sources": ["parking_rules.md", "faq.md"]},
+    {"id": 4, "question": "How can I reserve a parking space?", "gold_sources": ["booking_process.md", "faq.md"]},
+    {"id": 5, "question": "What information do I need to provide to make a booking?", "gold_sources": ["booking_process.md"]},
+    {"id": 6, "question": "Is the garage wheelchair accessible?", "gold_sources": ["location.md", "faq.md"]},
+    {"id": 7, "question": "Is it safe to leave my car overnight?", "gold_sources": ["faq.md", "parking_rules.md"]},
+    {"id": 8, "question": "How tall can my vehicle be to park here?", "gold_sources": ["faq.md", "parking_rules.md"]},
+    {"id": 9, "question": "What are the rules I must follow inside the garage?", "gold_sources": ["parking_rules.md"]},
+    {"id": 10, "question": "How many parking spaces does the garage have in total?", "gold_sources": ["general_info.md"]},
+    {"id": 11, "question": "Is there a loyalty programme or any discounts?", "gold_sources": ["general_info.md", "faq.md"]},
+    {"id": 12, "question": "Where can I park my motorcycle?", "gold_sources": ["parking_rules.md"]}
+  ]
+}

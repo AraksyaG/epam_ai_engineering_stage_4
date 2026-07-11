@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      # The suite is fully offline, but modules import cleanly with dummy values.
+      USE_PRESIDIO: "false"
+      AZURE_OPENAI_API_KEY: "ci-dummy"
+      AZURE_OPENAI_ENDPOINT: "https://ci.openai.azure.com/"
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Poetry
+        run: pipx install poetry
+
+      - name: Install dependencies
+        run: poetry install --no-interaction --no-root
+
+      - name: Lint (ruff)
+        run: poetry run ruff check src tests evaluation scripts
+
+      - name: Run tests
+        run: poetry run pytest --cov=parking_chatbot --cov-report=term-missing
